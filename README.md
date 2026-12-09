@@ -152,7 +152,7 @@ the API setup below (Python 3.12+ venv + `cryptography`), then:
 python3 apps/api/tests/test_verifier_negative.py
 ```
 
-Expected: **26 passing tests**. The negative matrix covers forged signatures,
+Expected: **29 passing tests**. The negative matrix covers forged signatures,
 tampered and stale evidence, tenant mismatch, wrong outputs, replayed report
 IDs, type-permissive output variants (`4.0 == 4` in Python), non-ASCII and
 non-canonical settlement amounts, empty inputs, and tampering with the
@@ -386,7 +386,7 @@ A clean checkout of the tracked tree reproduces, without `.local/`,
 
 | Command | Expected |
 |---|---|
-| `python3 apps/api/tests/test_verifier_negative.py` | 26 passing; the matrix uses only committed fixture keys, so it runs identically on a clean clone |
+| `python3 apps/api/tests/test_verifier_negative.py` | 29 passing; the matrix uses only committed fixture keys, so it runs identically on a clean clone |
 | `python3 apps/api/verify_bundle.py …` | `"verified": true`, every check `pass` |
 | `verify_bundle.py` on `apps/api/tests/fixtures/live/` | `"verified": true` on the real settlement; receipt digest matches on-chain `452fe3d4…` |
 | `shasum -a 256 -c apps/api/examples/CHECKSUMS.txt` | all 6 committed guest modules `OK`; Rust module digest equals the live receipt's `programDigest` |
